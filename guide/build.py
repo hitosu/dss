@@ -24,9 +24,14 @@ for chapter, text in zip(chapters, stories, strict=True):
         return f'{value//60:02}:{value%60:02}'
     def still(row):
         sec, caption = row.split(' | ')
-        sec = int(sec)
+        # Optional +FF picks an exact frame within the second at 24 fps.
+        whole, _, offset = sec.partition('+')
+        frame = int(offset or 0)
+        assert 0 <= frame < 24
+        sec = int(whole) + frame / 24
+        suffix = f'-f{frame:02}' if frame else ''
         assert 0 <= sec*24 < chapter['frames']
-        src = f'frames/{cid}-{sec:03}.jpg'
+        src = f'frames/{cid}-{int(whole):03}{suffix}.jpg'
         if args.master:
             subprocess.run(['ffmpeg','-v','error','-y','-ss',str(chapter['start']+sec),
                             '-i',args.master,'-frames:v','1','-vf','scale=1600:900:flags=lanczos',

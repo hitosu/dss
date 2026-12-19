@@ -4,14 +4,14 @@ Our probe sends a pulse. After a long silence, a reply. We’ve made contact wit
 A nursery opens in empty space. Something with fins swims past. Something else tries wings. We’d stay to see what comes next, but a signal is calling us farther out.
 132 | A pause between pulses
 10 | A name in enamel
-242 | Wings against the rings
+51 | A whale and her calf
 
 Pulsar Beam
 The Forge
 Between sweeps of a pulsar’s beam, we slip into an old workshop of The Builders. Lightning runs along the walls. Whichever way we turn, the same galaxy looks back at us.
 We can only guess what The Builders made here. For all we know, the anomalies are the tools they left behind.
 118 | Through the fault
-31 | A field of fragments
+33+20 | A field of fragments
 82 | An inscription
 
 Voyager
