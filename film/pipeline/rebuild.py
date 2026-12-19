@@ -14,6 +14,12 @@ def check(p,n):
  assert (int(v['nb_frames']),v['width'],v['height'],v['r_frame_rate'])==(n,3840,2160,'24/1'),p
  if (v['has_b_frames'],v['time_base'])!=(2,'1/12288'):
   raise ValueError(f'{p}: expected reorder delay 2 and time base 1/12288 for seamless stream copy')
+ # Packet-copy splices require closed boundaries even with adaptive B frames.
+ boundary={8304:8234,6385:6288,496:399}.get(n)
+ if boundary is not None:
+  packets=json.loads(sp.check_output(['ffprobe','-v','error','-select_streams','v:0','-show_entries','packet=pts,flags','-of','json',p]))['packets']
+  if 'K' not in packets[boundary]['flags'] or sorted(x['pts'] for x in packets[:boundary])!=list(range(0,boundary*512,512)):
+   raise ValueError(f'{p}: missing clean splice at frame {boundary}. Re-encode with forced IDR.')
 def part(k,test):
  n,a,b,name=spec[k]
  folder=root/('Track01_R5' if n==1 else f'Track{n:02}')
@@ -64,7 +70,7 @@ def part(k,test):
   print('OK',k,name,a,b);return
  dest=path(k);tmp=dest.with_suffix('.partial.mp4')
  vf=['-vf','vflip,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p'] if rgb else []
- cmd=['ffmpeg','-v','error','-n','-f','rawvideo','-pix_fmt','rgb24' if rgb else 'nv12','-s','3840x2160','-r','24','-i','-',*vf,*'-an -color_primaries bt709 -color_trc bt709 -colorspace bt709 -c:v h264_nvenc -preset p6 -profile:v high -b:v 46M -maxrate 58M -bufsize 92M -g 48 -bf 2'.split(),*(['-force_key_frames',str((6288-a)/24)] if name=='recede' else ['-force_key_frames',str(8234/24)] if n==1 else []),tmp]
+ cmd=['ffmpeg','-v','error','-n','-f','rawvideo','-pix_fmt','rgb24' if rgb else 'nv12','-s','3840x2160','-r','24','-i','-',*vf,*'-an -color_primaries bt709 -color_trc bt709 -colorspace bt709 -c:v h264_nvenc -preset p6 -profile:v high -b:v 46M -maxrate 58M -bufsize 92M -g 48 -bf 2'.split(),*(['-forced-idr','1','-force_key_frames',str((6288-a)/24)] if name=='recede' else ['-forced-idr','1','-force_key_frames',str(8234/24)] if n==1 else []),tmp]
  with sp.Popen(cmd,stdin=sp.PIPE) as enc:
   with enc.stdin:
    for i in range(a,b):
