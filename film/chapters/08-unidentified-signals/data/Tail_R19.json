@@ -1,0 +1,15 @@
+{
+  "airStart": 237.73,
+  "airPeriod": 0.3416875,
+  "airCrossfade": 0.177,
+  "input": "Hitosu - -DSS- DEEP SPACE SURVEILLANCE - 08 Unidentified Signals.flac",
+  "loopStart": 238.09635416666666,
+  "loopEnd": 238.2486875,
+  "period": 0.08233333333333333,
+  "crossfade": 0.07,
+  "correlation": 0.41218407380706024,
+  "startFade": 238.1786875,
+  "lastSound": 240.48,
+  "postroll": 3.2700000000000102,
+  "maxJoinDelta": 0.00945901870727539
+}

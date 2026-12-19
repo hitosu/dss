@@ -1,0 +1,9 @@
+moderngl==5.13.0
+glcontext==3.2.0
+Pillow==13.0.0
+numpy==2.5.5
+scipy==1.18.1
+soundfile==0.14.0
+cffi==2.1.1
+pycparser==3.12
+typing_extensions==4.16.0

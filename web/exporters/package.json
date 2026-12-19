@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "playwright-core": "^1.66.1",
+    "web-naga": "^1.0.1"
+  }
+}

@@ -1,0 +1,67 @@
+#version 430
+layout(local_size_x=8,local_size_y=4,local_size_z=4) in;
+layout(rgba16f,binding=1) writeonly uniform image3D volume;
+layout(rgba16f,binding=2) writeonly uniform image3D directions;
+struct Ray{vec4 tip; vec4 flow; vec4 info;};
+layout(std430,binding=5) readonly buffer Beams{Ray rays[];};
+uniform int count17;
+uniform float t;
+uniform vec4 organisms[8];
+void main(){
+ ivec3 p=ivec3(gl_GlobalInvocationID);
+ vec3 u=(vec3(p)+.5)/vec3(imageSize(volume));
+ // Cubic spacing keeps the central voxels tightly packed around the emitters.
+ vec2 s=2.*u.xz-1.;
+ vec2 xz=s*(vec2(24.,22.)+s*s*vec2(42.,53.));
+ vec3 P=vec3(xz.x,u.y*12.-1.,xz.y-5.);
+ vec3 color=vec3(0.),dir=vec3(0.);
+ for(int i=0;i<count17;i++){
+  Ray r=rays[i];float a=r.info.w;
+  vec3 radial=vec3(cos(a),0,sin(a));
+  vec4 creature=organisms[int(r.info.z)];
+  float note=r.info.y;
+  float power=power19(r.tip.w,note);
+  vec3 tint=signalRGB(r.info);
+  // Lower source and the travelling crest on the curved ray.
+  for(int k=0;k<2;k++){
+   float y=k==0?.04:.33;
+   float swell=sin(y*3.14159)*smoothstep(.0,.93,(t-177.56)*6.8+.16);
+   vec3 l=r.tip.xyz+r.flow.xyz*y+radial*swell*(.46+.21*sin(12.*y-t*4.+a*2.))
+    +vec3(-sin(a),0,cos(a))*swell*.66*sin(y*6.+a-t*.81);
+   vec3 D=l-P;
+   float d=dot(D,D);
+   float w=power*(k==0?2.4:5.3)/(d+1.9);
+   vec3 mid=vec3(creature.x,2.47*creature.z,creature.y);
+   vec3 test=mid-P;
+   float frac=clamp(dot(test,D)/(d+.001),0.,1.);
+   vec3 error=(test-D*frac)*vec3(.5,1.02,.57)/creature.z;
+   float shade=mix(.18,1.,smoothstep(.53,1.23,length(error)));
+   // The same note illuminates a broad sector around the actual crest.
+   // No free-running sweep or second envelope on the rocks.
+   vec2 reach=P.xz-creature.xy;
+   float radius=length(reach);
+   vec2 sweep=normalize(l.xz-creature.xy+.001*radial.xz);
+   float fan=pow(max(0.,dot(sweep,reach/max(.001,radius))),5.);
+   float farWall=smoothstep(6.,19.,radius);
+   float level=crest19(y,a+t*.6,t);
+   float ambient=count17>12?.61:.97;
+   float direct=w*shade*(.73+1.81*fan)*ambient;
+   // Broad spill under the foot of the beam, tighter coloured reflection on the ridge.
+   float wall=power*(k==0?.44:.56)*(count17>12?(.005+fan*1.16)*.36:(.028+fan*.69)*.93);
+   wall*=mix(.29,1.,smoothstep(.0,.18,note));
+   if(count17>12){
+    // Retain each source's local colour even when many fans overlap.
+    float struck=smoothstep(.02,.28,note);
+    direct*=mix(.17,1.17,struck);
+    wall*=mix(.14,1.,struck)*(.42+.93*exp(-.048*radius));
+   }
+   w=mix(direct,wall,farWall)*level;
+   dir+=D*inversesqrt(.005+d)*w;
+   color+=w*tint;
+  }
+ }
+ float peak=max(color.r,max(color.g,color.b));
+ color/=1.+.128*peak+(count17>12?.09*max(0.,peak-1.15):0.);
+ imageStore(volume,p,vec4(color,1.));
+ imageStore(directions,p,vec4(dir,1.));
+}

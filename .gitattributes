@@ -1,0 +1,9 @@
+docs/** -text
+film/** -text
+*.md text eol=lf
+*.blend binary
+*.npy binary
+*.npz binary
+*.bin binary
+*.m4a binary
+guide/** -text

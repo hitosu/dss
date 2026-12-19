@@ -1,0 +1,17 @@
+*.[fF][lL][aA][cC]
+/audio/*
+!/audio/README.md
+!/audio/pcm.json
+/build/
+.venv/
+__pycache__/
+*.pyc
+*.blend[0-9]*
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+*.mp4
+*.zip
+.env
+

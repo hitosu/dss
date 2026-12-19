@@ -1,0 +1,41 @@
+# end time, scene, camera scale start/end, roll, palette, name
+plans=[
+(23,0,0,0,0,0,'Ligature'),
+(31.11,1,2.55,.98,0,0,'Two voices'),
+(39.77,2,.52,1.25,-.29,0,'Pale rings'),
+(47.77,3,.8,1.6,.48,0,'Stone choir'),
+(55.76,4,.64,1.36,-.54,0,'Amber tide'),
+(63.75,1,1.32,2.05,.79,1,'Counterpoint'),
+(71.75,5,.46,1.24,.37,0,'Second image'),
+(78.41,2,1.35,2.2,.31,1,'Midnight limb'),
+(84.39,6,.74,1.15,-.62,0,'Polar stream'),
+(95.72,5,1.13,.54,.16,1,'Einstein'),
+(104.39,2,.86,1.58,.65,3,'Wave on rings'),
+(112.39,4,.8,1.82,.28,1,'Cold front'),
+(120.38,1,1.4,2.8,-.3,2,'Entangled'),
+(128.38,2,1.1,.57,-.55,2,'Shadow transit'),
+(136.38,6,.71,1.41,.42,1,'Caustics'),
+(143.05,3,.85,1.27,.22,2,'Fragments'),
+(148.37,1,1.1,3.1,.1,3,'Capture'),
+(153.70,7,2.8,4.2,-.31,0,'Red horizon'),
+(159.03,7,3.9,2.7,.6,1,'Blue horizon'),
+(164.36,4,1.24,2.65,-.16,2,'Coronal bridge'),
+(169.69,1,2.6,1.16,1.16,4,'Axis'),
+(175.01,7,3.65,5.15,.12,2,'Across the throat'),
+(180.35,3,1.25,2.,-.46,3,'Infall'),
+(185.68,6,1.,2.2,-.51,2,'Crown'),
+(191.01,1,1.35,2.47,.24,5,'Last orbit'),
+(207.66,8,1.6,1.9,-.08,0,'Coalescence'),
+(216.99,11,1.,1.22,-.7,0,'Michelson'),
+(224.98,11,.98,1.44,-.15,1,'Constellation'),
+(232.98,5,.55,1.51,-.32,2,'Broken spiral'),
+(240.98,4,.8,1.64,.38,3,'Aftershock'),
+(248.97,9,2.65,1.1,.3,0,'Ringdown'),
+(255.64,6,1.24,.52,-.23,3,'Escape'),
+(266.30,9,1.34,.34,-.36,1,'Silence'),
+(276.96,10,.75,1.21,.26,0,'The invisible current'),
+(286,10,1.18,.6,-.15,1,'Dark matter')]
+cuts=[0]+[round(p[0]*24) for p in plans]
+if __name__=='__main__':
+ with open('Shots.tsv','w') as f:
+  for i,p in enumerate(plans):print(i,cuts[i],cuts[i+1],p[-1],sep='\t',file=f)

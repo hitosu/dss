@@ -1,0 +1,65 @@
+{
+  "Hitosu - -DSS- DEEP SPACE SURVEILLANCE - 01 Deep Space Probe.flac": {
+    "sha256_pcm": "de13afc1e6fe9f12b41c879210bf58a445c807b24799dffd3e501dcabc4ed2a4",
+    "frames": 16608000,
+    "rate": 48000,
+    "channels": 2,
+    "format": "PCM_24"
+  },
+  "Hitosu - -DSS- DEEP SPACE SURVEILLANCE - 02 Pulsar Beam.flac": {
+    "sha256_pcm": "6c5b443b6535e434f41cdc1ae45d882de64e320da2512acc0216e4f2dab13f6a",
+    "frames": 13944000,
+    "rate": 48000,
+    "channels": 2,
+    "format": "PCM_24"
+  },
+  "Hitosu - -DSS- DEEP SPACE SURVEILLANCE - 03 Voyager.flac": {
+    "sha256_pcm": "d35924562d16136f14e7ade935a27f3c702d030a558b214a182f380d563cea5e",
+    "frames": 11665345,
+    "rate": 48000,
+    "channels": 2,
+    "format": "PCM_24"
+  },
+  "Hitosu - -DSS- DEEP SPACE SURVEILLANCE - 04 Relic Radio Waves.flac": {
+    "sha256_pcm": "e18f674d6e3615bc80f1a636cf7e5d53b3febcbf8cc2e33e33162ce79fe78e12",
+    "frames": 15504000,
+    "rate": 48000,
+    "channels": 2,
+    "format": "PCM_24"
+  },
+  "Hitosu - -DSS- DEEP SPACE SURVEILLANCE - 05 Gravitational Surge.flac": {
+    "sha256_pcm": "86041df2e2de19fd8ddc4a35d16a7be50dfda1c1e2c7fd2b3eb9acfa514ff0e0",
+    "frames": 13727745,
+    "rate": 48000,
+    "channels": 2,
+    "format": "PCM_24"
+  },
+  "Hitosu - -DSS- DEEP SPACE SURVEILLANCE - 06 Dark Matter.flac": {
+    "sha256_pcm": "916acaa30a7b3bcdb1aea645bf3db15cd3abf34ff3a7ab94f15ca2c9fadb0a41",
+    "frames": 19530753,
+    "rate": 48000,
+    "channels": 2,
+    "format": "PCM_24"
+  },
+  "Hitosu - -DSS- DEEP SPACE SURVEILLANCE - 07 Synthesis.flac": {
+    "sha256_pcm": "6a43bbcc5282e5cf70d22e17618d81c8ba866280d11ec652867f6dc3622a4d63",
+    "frames": 12770306,
+    "rate": 48000,
+    "channels": 2,
+    "format": "PCM_24"
+  },
+  "Hitosu - -DSS- DEEP SPACE SURVEILLANCE - 08 Unidentified Signals.flac": {
+    "sha256_pcm": "ab5e3bdf1cfd830e0485528880f3442ad19298166c90fe2c413cc596389393b9",
+    "frames": 11436033,
+    "rate": 48000,
+    "channels": 2,
+    "format": "PCM_24"
+  },
+  "Signals_End_R19.flac": {
+    "sha256_pcm": "3f52b33beb39d42a5a56723b9870975988729a1750b449df76bb751e9dd74cb7",
+    "frames": 11543040,
+    "rate": 48000,
+    "channels": 2,
+    "format": "PCM_24"
+  }
+}

@@ -1,0 +1,15 @@
+layout(local_size_x=16,local_size_y=8) in;
+layout(binding=0,rgba8) writeonly uniform image2D outputYUV;
+uniform sampler2D resolved;
+vec3 pixel(int x,int y){return texelFetch(resolved,ivec2(x,2159-y),0).rgb;}
+const vec3 L=vec3(.2126,.7152,.0722);
+vec2 chroma(vec3 v){return (v.br-dot(v,L))*vec2(.538909,.635001);}
+void main(){
+ ivec2 p=ivec2(gl_GlobalInvocationID.xy);
+ int x=p.x*4,y=p.y*2;
+ vec3 a=pixel(x,y),b=pixel(x+1,y),c=pixel(x+2,y),d=pixel(x+3,y);
+ vec3 e=pixel(x,y+1),f=pixel(x+1,y+1),g=pixel(x+2,y+1),z=pixel(x+3,y+1);
+ imageStore(outputYUV,ivec2(p.x,y),(16.+219.*vec4(dot(a,L),dot(b,L),dot(c,L),dot(d,L)))/255.);
+ imageStore(outputYUV,ivec2(p.x,y+1),(16.+219.*vec4(dot(e,L),dot(f,L),dot(g,L),dot(z,L)))/255.);
+ imageStore(outputYUV,p+ivec2(0,2160),(128.+56.*vec4(chroma(a+b+e+f),chroma(c+d+g+z)))/255.);
+}
