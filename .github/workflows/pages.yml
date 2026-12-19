@@ -1,0 +1,56 @@
+name: Deploy DSS to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/**'
+      - 'web/manifest.py'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Validate the film, guide and chapter manifest
+        run: python3 check.py
+      - name: Check Pages entry points and size
+        run: |
+          test -s docs/index.html
+          test -s docs/guide/index.html
+          bytes=$(du -sb docs | cut -f1)
+          echo "Site size is $bytes bytes"
+          if (( bytes > 1000000000 )); then
+            echo "::error::Site exceeds the GitHub Pages size limit"
+            exit 1
+          fi
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: docs
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v6
+      - name: Publish site
+        id: deployment
+        uses: actions/deploy-pages@v5

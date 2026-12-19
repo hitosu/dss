@@ -16,7 +16,15 @@ From the repository root, use Python 3.14 and current Chrome with hardware accel
 
 Open [localhost](http://127.0.0.1:8000/) for the hosted build. The offline build starts at `build/Local/index.html` and uses local script chunks instead of network fetches. Copy the entire folder. The ZIP uses `Open.html`. Keep the guide folder beside it when extracting.
 
-For [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site), choose **Deploy from a branch**, branch **main**, directory **/docs**. Keep `docs/.nojekyll`. All URLs are relative so a project subdirectory works. Check [Pages size and bandwidth limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) before release. The site delivers hundreds of megabytes for a full viewing. A public source repository also makes production notes and assets readable outside the site.
+## Publish with GitHub Actions
+
+1. In [Settings → Pages](https://github.com/hitosu/dss/settings/pages), set **Build and deployment → Source** to **GitHub Actions**. Enable Actions for the repository if needed.
+2. Run `python check.py` from the repository root. Commit the workflow and any site changes, then push to `main`.
+3. Follow [Deploy DSS to GitHub Pages](https://github.com/hitosu/dss/actions/workflows/pages.yml). After deployment, open [the player](https://hitosu.github.io/dss/) and [Film Guide](https://hitosu.github.io/dss/guide/). To redeploy the same revision, select **Run workflow** on `main`.
+
+The workflow runs on changes to `docs/`, `web/manifest.py` or the workflow itself. It validates the checkout and uploads only `docs/`. The built-in token handles deployment. No FLACs, render tools or custom secrets are required. Keep asset URLs relative to the project site and keep the checked-in chapter manifest current.
+
+Check [Pages size and bandwidth limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) before a large release. A full viewing transfers hundreds of megabytes. In a public repository, people can also read the production notes and source assets outside the published site.
 
 ## Edit and test
 
