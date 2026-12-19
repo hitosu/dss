@@ -21,6 +21,7 @@ css+="""
 #archive label{display:block;background:#ffe6b2;color:#10272b;font-weight:bold;cursor:pointer;padding:13px;border-radius:8px}
 """
 page=read('index.html').split('<script type="module"')[0].replace('<link rel="stylesheet" href="./style.css">','<style>'+css+'</style>').replace('./wordmark.svg',url('wordmark.svg')).replace('./hitosu.webp',url('hitosu.webp'))
+page=page.replace('./youtube.webp',url('youtube.webp'))
 page+='''<dialog id="archive"><strong>HITOSU · [DSS]</strong><p id="pickHint">Choose the original ZIP so Chrome can read chapter data.</p><label>Choose ZIP<input hidden type="file" id="pick"></label></dialog>'''
 player=imports(read('diagnostics.js'))+'\n'+imports(read('player.js')).replace("import(dir+'signal.js')","Promise.resolve(modules[clip.id])").replace("fetch(dir+path+'?v='+hash,{signal})","embedded(clip.id+'/'+path,signal)")
 player=player.replace("WebGPU unavailable. Use HTTPS or localhost in Chrome.","WebGPU unavailable. Open the film in Chrome with WebGPU enabled.")
