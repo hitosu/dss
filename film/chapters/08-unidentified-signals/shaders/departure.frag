@@ -45,9 +45,22 @@ vec3 chorus(vec2 q,float scale){
    float origin=219.933-235.;
    start=origin+ceil((start-origin)*3./beat)*beat/3.;
    float age=sec-start;
-   if(age<=0.)continue;
+   if(age<=0.&&i!=27&&i!=13&&i!=6&&i!=36)continue;
    vec2 a=(sources[i]-sources[0])*scale;
    vec2 ab=(sources[j]-sources[i])*scale;
+   if(i==5)a+=vec2(-.052,-.104)*scale;
+   if(i==14)a+=vec2(.110,-.044)*scale;
+   bool eye=i==27||i==13;
+   bool lip=i==6||i==36;
+   float side=(i==27||i==6)?-1.:1.;
+   if(eye){
+     a=(vec2(side*.0576,.012)-sources[0])*scale;
+     ab=vec2(0.,.141)*scale;
+   }
+   if(lip){
+     a=(vec2(side*.069,-.084)-sources[0])*scale;
+     ab=vec2(-side*.138,0.)*scale;
+   }
    float len=length(ab);
    vec2 d=q-a;
    if(dot(d,d)>(len+.044)*(len+.044))continue;
@@ -62,21 +75,57 @@ vec3 chorus(vec2 q,float scale){
    vec3 first=tint15(i),second=tint15(j);
    float send=G(request*5.)+G((answer-1.)*5.);
    float receive=G((request-1.)*5.)+G(answer*5.);
+   float orbitClock=(sec-2.00)/beat;
+   if(eye||lip){
+     send=0.;receive=0.;
+     if(eye)first=tint15(i==27?3:1);
+   }
    float r=length(d),s=length(d-ab);
    float ramp=smoothstep(0.,.13,age);
-   sum+=first*(.21+send)*ramp*(G(r*85.)*.52+G(r*260.)*1.31);
+   if(eye||lip){
+     if(orbitClock<0.)continue;
+     ramp=smoothstep(0.,2.10,orbitClock);
+   }
+   if(!eye&&!lip)sum+=first*(.21+send)*ramp*(G(r*85.)*.52+G(r*260.)*1.31);
    sum+=second*receive*(G(s*85.)*.51+G(s*260.)*1.4);
    vec2 axis=ab/len;
    float u=dot(d,axis)/len;
-   if(u<=0.||u>=1.)continue;
+   if(eye){
+     // Screen-space Y points up, so the left orbit runs clockwise.
+     u=fract(side*atan(d.y/.031,d.x/.022)/6.2831853+.15);
+   }else if(u<=0.||u>=1.)continue;
    float bow=dot(vec2(-axis.y,axis.x),d)-len*(seed-.5)*.49*sin(3.14159*u);
    float curve=bow+.019*len*sin(u*9.+seed*4.)*sin(3.14159*u);
    float f=request-u,g=answer-1.+u;
+   if(eye){
+     curve=(length(d/vec2(.022,.031))-scale)*.018;
+     float phase=orbitClock/2.5-.017*sin(6.2831853*orbitClock);
+     f=fract(phase-u+.16)-.16;
+     g=-4.;
+   }
+   if(lip){
+     float a1=2.*u-1.;
+     float t2=a1*a1;
+     curve=d.y+.029*scale*(1.-t2)*(.99+.41*t2);
+     float leg=orbitClock/2.5-.015*sin(6.2831853*orbitClock);
+     f=mod(leg-(i==36?1.:0.)-u+.12,2.)-.12;
+     if(i==36&&leg<.88)continue;
+     g=-4.;
+   }
    float x=G(f*(f>0.?2.24:20.)),y=G(g*(g>0.?2.24:20.));
    float split=.028*len*sin(3.14159*u);
+   if(eye||lip){
+     float cycle=eye?1.:2.;
+     float rate=eye?1.14:1.03;
+     float elapsed=orbitClock/2.5;
+     float prior=f+cycle;
+     x=G(f*(f>0.?rate:20.))*smoothstep(-.09,.04,elapsed-f);
+     x+=G(prior*rate)*smoothstep(-.09,.04,elapsed-prior);
+   }
+   if(eye)split=0.;
    float line=(1.07*G(curve*731.)+.31*G(curve*213.))*(.82+.58*pulse17);
    sum+=ramp*(first*(line*x+.38*G((curve+split)*1100.)*x)+second*(line*y+.48*G((curve-split)*960.)*y));
-   sum+=vec3(1.,.92,.85)*1.24*G(curve*377.)*(G(f*len*193.)+G(g*len*193.));
+   sum+=vec3(1.,.92,.85)*1.24*((eye||lip)?ramp:1.)*G(curve*377.)*(G(f*len*193.)+G(g*len*193.));
  }
  return sum;
 }

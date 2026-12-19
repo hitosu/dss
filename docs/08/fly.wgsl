@@ -224,13 +224,17 @@ fn chorus(q_1: vec2<f32>, scale: f32) -> vec3<f32> {
     var local_8: array<vec2<f32>, 54> = sources;
     var local_9: array<vec2<f32>, 54> = sources;
     var ab: vec2<f32>;
+    var eye: bool;
+    var lip: bool;
+    var local_10: f32;
+    var side: f32;
     var len: f32;
     var d_2: vec2<f32>;
-    var local_10: array<vec2<f32>, 54> = sources;
     var local_11: array<vec2<f32>, 54> = sources;
+    var local_12: array<vec2<f32>, 54> = sources;
     var dur: f32;
-    var local_12: f32;
     var local_13: f32;
+    var local_14: f32;
     var clock: f32;
     var request: f32;
     var answer: f32;
@@ -240,6 +244,8 @@ fn chorus(q_1: vec2<f32>, scale: f32) -> vec3<f32> {
     var second: vec3<f32>;
     var send: f32;
     var receive: f32;
+    var orbitClock: f32;
+    var local_15: i32;
     var r_1: f32;
     var s: f32;
     var ramp: f32;
@@ -249,12 +255,25 @@ fn chorus(q_1: vec2<f32>, scale: f32) -> vec3<f32> {
     var curve: f32;
     var f: f32;
     var g: f32;
-    var local_14: f32;
+    var phase: f32;
+    var a1_: f32;
+    var t2_: f32;
+    var leg: f32;
+    var local_16: f32;
+    var local_17: f32;
     var x_2: f32;
-    var local_15: f32;
+    var local_18: f32;
     var y: f32;
     var split: f32;
+    var local_19: f32;
+    var cycle: f32;
+    var local_20: f32;
+    var rate: f32;
+    var elapsed: f32;
+    var prior: f32;
+    var local_21: f32;
     var line: f32;
+    var local_22: f32;
 
     q_2 = q_1;
     scale_1 = scale;
@@ -301,218 +320,431 @@ fn chorus(q_1: vec2<f32>, scale: f32) -> vec3<f32> {
             let _e262: f32 = start;
             age = (_e260.x - _e262);
             let _e265: f32 = age;
-            if (_e265 <= 0f) {
-                continue;
-            }
             let _e268: i32 = i_3;
-            let _e272: vec2<f32> = local_7[_e268];
-            let _e276: vec2<f32> = vec2<f32>(0.141946f, -0.046252f);
-            let _e438: f32 = scale_1;
-            a = ((_e272 - _e276) * _e438);
-            let _e441: i32 = j;
-            let _e445: vec2<f32> = local_8[_e441];
-            let _e446: i32 = i_3;
-            let _e450: vec2<f32> = local_9[_e446];
-            let _e452: f32 = scale_1;
-            ab = ((_e445 - _e450) * _e452);
-            let _e455: vec2<f32> = ab;
-            len = length(_e455);
-            let _e458: vec2<f32> = q_2;
-            let _e459: vec2<f32> = a;
-            d_2 = (_e458 - _e459);
-            let _e462: vec2<f32> = d_2;
-            let _e463: vec2<f32> = d_2;
-            let _e465: f32 = len;
-            let _e468: f32 = len;
-            if (dot(_e462, _e463) > ((_e465 + 0.044f) * (_e468 + 0.044f))) {
+            let _e272: i32 = i_3;
+            let _e276: i32 = i_3;
+            let _e280: i32 = i_3;
+            if (((((_e265 <= 0f) && (_e268 != 27i)) && (_e272 != 13i)) && (_e276 != 6i)) && (_e280 != 36i)) {
                 continue;
             }
-            let _e473: f32 = beat;
-            let _e477: i32 = j;
-            let _e481: vec2<f32> = local_10[_e477];
-            let _e482: i32 = i_3;
-            let _e486: vec2<f32> = local_11[_e482];
-            let _e493: f32 = beat;
-            dur = ((_e473 * max(3f, round((((0.44f + (2.05f * length((_e481 - _e486)))) * 3f) / _e493)))) / 3f);
-            let _e501: f32 = age;
-            let _e502: f32 = beat;
-            let _e504: f32 = dur;
-            let _e506: f32 = beat;
-            if ((2f * _e504) < (_e506 * 3.5f)) {
-                local_13 = 4f;
+            let _e284: i32 = i_3;
+            let _e288: vec2<f32> = local_7[_e284];
+            let _e292: vec2<f32> = vec2<f32>(0.141946f, -0.046252f);
+            let _e454: f32 = scale_1;
+            a = ((_e288 - _e292) * _e454);
+            let _e457: i32 = j;
+            let _e461: vec2<f32> = local_8[_e457];
+            let _e462: i32 = i_3;
+            let _e466: vec2<f32> = local_9[_e462];
+            let _e468: f32 = scale_1;
+            ab = ((_e461 - _e466) * _e468);
+            let _e471: i32 = i_3;
+            if (_e471 == 5i) {
+                let _e474: vec2<f32> = a;
+                let _e480: f32 = scale_1;
+                a = (_e474 + (vec2<f32>(-0.052f, -0.104f) * _e480));
+            }
+            let _e483: i32 = i_3;
+            if (_e483 == 14i) {
+                let _e486: vec2<f32> = a;
+                let _e491: f32 = scale_1;
+                a = (_e486 + (vec2<f32>(0.11f, -0.044f) * _e491));
+            }
+            let _e494: i32 = i_3;
+            let _e497: i32 = i_3;
+            eye = ((_e494 == 27i) || (_e497 == 13i));
+            let _e502: i32 = i_3;
+            let _e505: i32 = i_3;
+            lip = ((_e502 == 6i) || (_e505 == 36i));
+            let _e510: i32 = i_3;
+            let _e513: i32 = i_3;
+            if ((_e510 == 27i) || (_e513 == 6i)) {
+                local_10 = -1f;
             } else {
-                let _e512: f32 = dur;
-                let _e514: f32 = beat;
-                if ((2f * _e512) < (_e514 * 5.5f)) {
-                    local_12 = 6f;
-                } else {
-                    local_12 = 8f;
+                local_10 = 1f;
+            }
+            let _e521: f32 = local_10;
+            side = _e521;
+            let _e523: bool = eye;
+            if _e523 {
+                {
+                    let _e524: f32 = side;
+                    let _e532: vec2<f32> = vec2<f32>(0.141946f, -0.046252f);
+                    let _e694: f32 = scale_1;
+                    a = ((vec2<f32>((_e524 * 0.0576f), 0.012f) - _e532) * _e694);
+                    let _e699: f32 = scale_1;
+                    ab = (vec2<f32>(0f, 0.141f) * _e699);
                 }
-                let _e521: f32 = local_12;
-                local_13 = _e521;
             }
-            let _e523: f32 = local_13;
-            let _e524: f32 = (_e502 * _e523);
-            clock = (_e501 - (floor((_e501 / _e524)) * _e524));
-            let _e530: f32 = clock;
-            let _e531: f32 = dur;
-            request = (_e530 / _e531);
-            let _e534: f32 = clock;
-            let _e535: f32 = dur;
-            let _e537: f32 = beat;
-            let _e541: f32 = dur;
-            answer = (((_e534 - _e535) - (_e537 / 3f)) / _e541);
-            let _e546: vec4<f32> = global.data8_[0];
-            let _e548: f32 = origin;
-            let _e550: f32 = beat;
-            step17_ = fract(((_e546.x - _e548) / _e550));
-            let _e554: f32 = step17_;
-            pulse17_ = exp((-(_e554) * 6f));
-            let _e560: f32 = request;
-            let _e563: f32 = step17_;
-            let _e569: f32 = request;
-            let _e575: f32 = request;
-            request = (_e560 - (((0.036f * sin((6.2831855f * _e563))) * smoothstep(0f, 0.14f, _e569)) * (1f - smoothstep(0.86f, 1f, _e575))));
-            let _e580: f32 = answer;
-            let _e583: f32 = step17_;
-            let _e589: f32 = answer;
-            let _e595: f32 = answer;
-            answer = (_e580 - (((0.036f * sin((6.2831855f * _e583))) * smoothstep(0f, 0.14f, _e589)) * (1f - smoothstep(0.86f, 1f, _e595))));
-            let _e600: i32 = i_3;
-            let _e601: vec3<f32> = tint15_(_e600);
-            first = _e601;
-            let _e603: i32 = j;
-            let _e604: vec3<f32> = tint15_(_e603);
-            second = _e604;
-            let _e606: f32 = request;
-            let _e609: f32 = G((_e606 * 5f));
-            let _e610: f32 = answer;
-            let _e615: f32 = G(((_e610 - 1f) * 5f));
-            send = (_e609 + _e615);
-            let _e618: f32 = request;
-            let _e623: f32 = G(((_e618 - 1f) * 5f));
-            let _e624: f32 = answer;
-            let _e627: f32 = G((_e624 * 5f));
-            receive = (_e623 + _e627);
-            let _e630: vec2<f32> = d_2;
-            r_1 = length(_e630);
-            let _e633: vec2<f32> = d_2;
-            let _e634: vec2<f32> = ab;
-            s = length((_e633 - _e634));
-            let _e640: f32 = age;
-            ramp = smoothstep(0f, 0.13f, _e640);
-            let _e643: vec3<f32> = sum;
-            let _e644: vec3<f32> = first;
-            let _e646: f32 = send;
-            let _e649: f32 = ramp;
-            let _e651: f32 = r_1;
-            let _e654: f32 = G((_e651 * 85f));
-            let _e657: f32 = r_1;
-            let _e660: f32 = G((_e657 * 260f));
-            sum = (_e643 + (((_e644 * (0.21f + _e646)) * _e649) * ((_e654 * 0.52f) + (_e660 * 1.31f))));
-            let _e666: vec3<f32> = sum;
-            let _e667: vec3<f32> = second;
-            let _e668: f32 = receive;
-            let _e670: f32 = s;
-            let _e673: f32 = G((_e670 * 85f));
-            let _e676: f32 = s;
-            let _e679: f32 = G((_e676 * 260f));
-            sum = (_e666 + ((_e667 * _e668) * ((_e673 * 0.51f) + (_e679 * 1.4f))));
-            let _e685: vec2<f32> = ab;
-            let _e686: f32 = len;
-            axis = (_e685 / vec2(_e686));
-            let _e690: vec2<f32> = d_2;
-            let _e691: vec2<f32> = axis;
-            let _e693: f32 = len;
-            u_1 = (dot(_e690, _e691) / _e693);
-            let _e696: f32 = u_1;
-            let _e699: f32 = u_1;
-            if ((_e696 <= 0f) || (_e699 >= 1f)) {
+            let _e701: bool = lip;
+            if _e701 {
+                {
+                    let _e702: f32 = side;
+                    let _e711: vec2<f32> = vec2<f32>(0.141946f, -0.046252f);
+                    let _e873: f32 = scale_1;
+                    a = ((vec2<f32>((_e702 * 0.069f), -0.084f) - _e711) * _e873);
+                    let _e875: f32 = side;
+                    let _e881: f32 = scale_1;
+                    ab = (vec2<f32>((-(_e875) * 0.138f), 0f) * _e881);
+                }
+            }
+            let _e883: vec2<f32> = ab;
+            len = length(_e883);
+            let _e886: vec2<f32> = q_2;
+            let _e887: vec2<f32> = a;
+            d_2 = (_e886 - _e887);
+            let _e890: vec2<f32> = d_2;
+            let _e891: vec2<f32> = d_2;
+            let _e893: f32 = len;
+            let _e896: f32 = len;
+            if (dot(_e890, _e891) > ((_e893 + 0.044f) * (_e896 + 0.044f))) {
                 continue;
             }
-            let _e703: vec2<f32> = axis;
-            let _e706: vec2<f32> = axis;
-            let _e709: vec2<f32> = d_2;
-            let _e711: f32 = len;
-            let _e712: f32 = seed;
-            let _e719: f32 = u_1;
-            bow = (dot(vec2<f32>(-(_e703.y), _e706.x), _e709) - (((_e711 * (_e712 - 0.5f)) * 0.49f) * sin((3.14159f * _e719))));
-            let _e725: f32 = bow;
-            let _e727: f32 = len;
-            let _e729: f32 = u_1;
-            let _e732: f32 = seed;
-            let _e739: f32 = u_1;
-            curve = (_e725 + (((0.019f * _e727) * sin(((_e729 * 9f) + (_e732 * 4f)))) * sin((3.14159f * _e739))));
-            let _e745: f32 = request;
-            let _e746: f32 = u_1;
-            f = (_e745 - _e746);
-            let _e749: f32 = answer;
-            let _e752: f32 = u_1;
-            g = ((_e749 - 1f) + _e752);
-            let _e755: f32 = f;
-            let _e756: f32 = f;
-            if (_e756 > 0f) {
-                local_14 = 2.24f;
+            let _e901: f32 = beat;
+            let _e905: i32 = j;
+            let _e909: vec2<f32> = local_11[_e905];
+            let _e910: i32 = i_3;
+            let _e914: vec2<f32> = local_12[_e910];
+            let _e921: f32 = beat;
+            dur = ((_e901 * max(3f, round((((0.44f + (2.05f * length((_e909 - _e914)))) * 3f) / _e921)))) / 3f);
+            let _e929: f32 = age;
+            let _e930: f32 = beat;
+            let _e932: f32 = dur;
+            let _e934: f32 = beat;
+            if ((2f * _e932) < (_e934 * 3.5f)) {
+                local_14 = 4f;
             } else {
-                local_14 = 20f;
+                let _e940: f32 = dur;
+                let _e942: f32 = beat;
+                if ((2f * _e940) < (_e942 * 5.5f)) {
+                    local_13 = 6f;
+                } else {
+                    local_13 = 8f;
+                }
+                let _e949: f32 = local_13;
+                local_14 = _e949;
             }
-            let _e762: f32 = local_14;
-            let _e764: f32 = G((_e755 * _e762));
-            x_2 = _e764;
-            let _e766: f32 = g;
-            let _e767: f32 = g;
-            if (_e767 > 0f) {
-                local_15 = 2.24f;
+            let _e951: f32 = local_14;
+            let _e952: f32 = (_e930 * _e951);
+            clock = (_e929 - (floor((_e929 / _e952)) * _e952));
+            let _e958: f32 = clock;
+            let _e959: f32 = dur;
+            request = (_e958 / _e959);
+            let _e962: f32 = clock;
+            let _e963: f32 = dur;
+            let _e965: f32 = beat;
+            let _e969: f32 = dur;
+            answer = (((_e962 - _e963) - (_e965 / 3f)) / _e969);
+            let _e974: vec4<f32> = global.data8_[0];
+            let _e976: f32 = origin;
+            let _e978: f32 = beat;
+            step17_ = fract(((_e974.x - _e976) / _e978));
+            let _e982: f32 = step17_;
+            pulse17_ = exp((-(_e982) * 6f));
+            let _e988: f32 = request;
+            let _e991: f32 = step17_;
+            let _e997: f32 = request;
+            let _e1003: f32 = request;
+            request = (_e988 - (((0.036f * sin((6.2831855f * _e991))) * smoothstep(0f, 0.14f, _e997)) * (1f - smoothstep(0.86f, 1f, _e1003))));
+            let _e1008: f32 = answer;
+            let _e1011: f32 = step17_;
+            let _e1017: f32 = answer;
+            let _e1023: f32 = answer;
+            answer = (_e1008 - (((0.036f * sin((6.2831855f * _e1011))) * smoothstep(0f, 0.14f, _e1017)) * (1f - smoothstep(0.86f, 1f, _e1023))));
+            let _e1028: i32 = i_3;
+            let _e1029: vec3<f32> = tint15_(_e1028);
+            first = _e1029;
+            let _e1031: i32 = j;
+            let _e1032: vec3<f32> = tint15_(_e1031);
+            second = _e1032;
+            let _e1034: f32 = request;
+            let _e1037: f32 = G((_e1034 * 5f));
+            let _e1038: f32 = answer;
+            let _e1043: f32 = G(((_e1038 - 1f) * 5f));
+            send = (_e1037 + _e1043);
+            let _e1046: f32 = request;
+            let _e1051: f32 = G(((_e1046 - 1f) * 5f));
+            let _e1052: f32 = answer;
+            let _e1055: f32 = G((_e1052 * 5f));
+            receive = (_e1051 + _e1055);
+            let _e1060: vec4<f32> = global.data8_[0];
+            let _e1064: f32 = beat;
+            orbitClock = ((_e1060.x - 2f) / _e1064);
+            let _e1067: bool = eye;
+            let _e1068: bool = lip;
+            if (_e1067 || _e1068) {
+                {
+                    send = 0f;
+                    receive = 0f;
+                    let _e1072: bool = eye;
+                    if _e1072 {
+                        let _e1073: i32 = i_3;
+                        if (_e1073 == 27i) {
+                            local_15 = 3i;
+                        } else {
+                            local_15 = 1i;
+                        }
+                        let _e1079: i32 = local_15;
+                        let _e1080: vec3<f32> = tint15_(_e1079);
+                        first = _e1080;
+                    }
+                }
+            }
+            let _e1081: vec2<f32> = d_2;
+            r_1 = length(_e1081);
+            let _e1084: vec2<f32> = d_2;
+            let _e1085: vec2<f32> = ab;
+            s = length((_e1084 - _e1085));
+            let _e1091: f32 = age;
+            ramp = smoothstep(0f, 0.13f, _e1091);
+            let _e1094: bool = eye;
+            let _e1095: bool = lip;
+            if (_e1094 || _e1095) {
+                {
+                    let _e1097: f32 = orbitClock;
+                    if (_e1097 < 0f) {
+                        continue;
+                    }
+                    let _e1102: f32 = orbitClock;
+                    ramp = smoothstep(0f, 2.1f, _e1102);
+                }
+            }
+            let _e1104: bool = eye;
+            let _e1106: bool = lip;
+            if (!(_e1104) && !(_e1106)) {
+                let _e1109: vec3<f32> = sum;
+                let _e1110: vec3<f32> = first;
+                let _e1112: f32 = send;
+                let _e1115: f32 = ramp;
+                let _e1117: f32 = r_1;
+                let _e1120: f32 = G((_e1117 * 85f));
+                let _e1123: f32 = r_1;
+                let _e1126: f32 = G((_e1123 * 260f));
+                sum = (_e1109 + (((_e1110 * (0.21f + _e1112)) * _e1115) * ((_e1120 * 0.52f) + (_e1126 * 1.31f))));
+            }
+            let _e1132: vec3<f32> = sum;
+            let _e1133: vec3<f32> = second;
+            let _e1134: f32 = receive;
+            let _e1136: f32 = s;
+            let _e1139: f32 = G((_e1136 * 85f));
+            let _e1142: f32 = s;
+            let _e1145: f32 = G((_e1142 * 260f));
+            sum = (_e1132 + ((_e1133 * _e1134) * ((_e1139 * 0.51f) + (_e1145 * 1.4f))));
+            let _e1151: vec2<f32> = ab;
+            let _e1152: f32 = len;
+            axis = (_e1151 / vec2(_e1152));
+            let _e1156: vec2<f32> = d_2;
+            let _e1157: vec2<f32> = axis;
+            let _e1159: f32 = len;
+            u_1 = (dot(_e1156, _e1157) / _e1159);
+            let _e1162: bool = eye;
+            if _e1162 {
+                {
+                    let _e1163: f32 = side;
+                    let _e1164: vec2<f32> = d_2;
+                    let _e1168: vec2<f32> = d_2;
+                    u_1 = fract((((_e1163 * atan2((_e1164.y / 0.031f), (_e1168.x / 0.022f))) / 6.2831855f) + 0.15f));
+                }
             } else {
-                local_15 = 20f;
+                let _e1179: f32 = u_1;
+                let _e1182: f32 = u_1;
+                if ((_e1179 <= 0f) || (_e1182 >= 1f)) {
+                    continue;
+                }
             }
-            let _e773: f32 = local_15;
-            let _e775: f32 = G((_e766 * _e773));
-            y = _e775;
-            let _e778: f32 = len;
-            let _e781: f32 = u_1;
-            split = ((0.028f * _e778) * sin((3.14159f * _e781)));
-            let _e787: f32 = curve;
-            let _e790: f32 = G((_e787 * 731f));
-            let _e793: f32 = curve;
-            let _e796: f32 = G((_e793 * 213f));
-            let _e801: f32 = pulse17_;
-            line = (((1.07f * _e790) + (0.31f * _e796)) * (0.82f + (0.58f * _e801)));
-            let _e806: vec3<f32> = sum;
-            let _e807: f32 = ramp;
-            let _e808: vec3<f32> = first;
-            let _e809: f32 = line;
-            let _e810: f32 = x_2;
-            let _e813: f32 = curve;
-            let _e814: f32 = split;
-            let _e818: f32 = G(((_e813 + _e814) * 1100f));
-            let _e820: f32 = x_2;
-            let _e824: vec3<f32> = second;
-            let _e825: f32 = line;
-            let _e826: f32 = y;
-            let _e829: f32 = curve;
-            let _e830: f32 = split;
-            let _e834: f32 = G(((_e829 - _e830) * 960f));
-            let _e836: f32 = y;
-            sum = (_e806 + (_e807 * ((_e808 * ((_e809 * _e810) + ((0.38f * _e818) * _e820))) + (_e824 * ((_e825 * _e826) + ((0.48f * _e834) * _e836))))));
-            let _e843: vec3<f32> = sum;
-            let _e854: f32 = curve;
-            let _e857: f32 = G((_e854 * 377f));
-            let _e859: f32 = f;
-            let _e860: f32 = len;
-            let _e864: f32 = G(((_e859 * _e860) * 193f));
-            let _e865: f32 = g;
-            let _e866: f32 = len;
-            let _e870: f32 = G(((_e865 * _e866) * 193f));
-            sum = (_e843 + ((vec3<f32>(1.24f, 1.1408f, 1.054f) * _e857) * (_e864 + _e870)));
+            let _e1186: vec2<f32> = axis;
+            let _e1189: vec2<f32> = axis;
+            let _e1192: vec2<f32> = d_2;
+            let _e1194: f32 = len;
+            let _e1195: f32 = seed;
+            let _e1202: f32 = u_1;
+            bow = (dot(vec2<f32>(-(_e1186.y), _e1189.x), _e1192) - (((_e1194 * (_e1195 - 0.5f)) * 0.49f) * sin((3.14159f * _e1202))));
+            let _e1208: f32 = bow;
+            let _e1210: f32 = len;
+            let _e1212: f32 = u_1;
+            let _e1215: f32 = seed;
+            let _e1222: f32 = u_1;
+            curve = (_e1208 + (((0.019f * _e1210) * sin(((_e1212 * 9f) + (_e1215 * 4f)))) * sin((3.14159f * _e1222))));
+            let _e1228: f32 = request;
+            let _e1229: f32 = u_1;
+            f = (_e1228 - _e1229);
+            let _e1232: f32 = answer;
+            let _e1235: f32 = u_1;
+            g = ((_e1232 - 1f) + _e1235);
+            let _e1238: bool = eye;
+            if _e1238 {
+                {
+                    let _e1239: vec2<f32> = d_2;
+                    let _e1245: f32 = scale_1;
+                    curve = ((length((_e1239 / vec2<f32>(0.022f, 0.031f))) - _e1245) * 0.018f);
+                    let _e1249: f32 = orbitClock;
+                    let _e1254: f32 = orbitClock;
+                    phase = ((_e1249 / 2.5f) - (0.017f * sin((6.2831855f * _e1254))));
+                    let _e1260: f32 = phase;
+                    let _e1261: f32 = u_1;
+                    f = (fract(((_e1260 - _e1261) + 0.16f)) - 0.16f);
+                    g = -4f;
+                }
+            }
+            let _e1270: bool = lip;
+            if _e1270 {
+                {
+                    let _e1272: f32 = u_1;
+                    a1_ = ((2f * _e1272) - 1f);
+                    let _e1277: f32 = a1_;
+                    let _e1278: f32 = a1_;
+                    t2_ = (_e1277 * _e1278);
+                    let _e1281: vec2<f32> = d_2;
+                    let _e1284: f32 = scale_1;
+                    let _e1287: f32 = t2_;
+                    let _e1292: f32 = t2_;
+                    curve = (_e1281.y + (((0.029f * _e1284) * (1f - _e1287)) * (0.99f + (0.41f * _e1292))));
+                    let _e1297: f32 = orbitClock;
+                    let _e1302: f32 = orbitClock;
+                    leg = ((_e1297 / 2.5f) - (0.015f * sin((6.2831855f * _e1302))));
+                    let _e1308: f32 = leg;
+                    let _e1309: i32 = i_3;
+                    if (_e1309 == 36i) {
+                        local_16 = 1f;
+                    } else {
+                        local_16 = 0f;
+                    }
+                    let _e1315: f32 = local_16;
+                    let _e1317: f32 = u_1;
+                    let _e1320: f32 = (((_e1308 - _e1315) - _e1317) + 0.12f);
+                    f = ((_e1320 - (floor((_e1320 / 2f)) * 2f)) - 0.12f);
+                    let _e1328: i32 = i_3;
+                    let _e1331: f32 = leg;
+                    if ((_e1328 == 36i) && (_e1331 < 0.88f)) {
+                        continue;
+                    }
+                    g = -4f;
+                }
+            }
+            let _e1337: f32 = f;
+            let _e1338: f32 = f;
+            if (_e1338 > 0f) {
+                local_17 = 2.24f;
+            } else {
+                local_17 = 20f;
+            }
+            let _e1344: f32 = local_17;
+            let _e1346: f32 = G((_e1337 * _e1344));
+            x_2 = _e1346;
+            let _e1348: f32 = g;
+            let _e1349: f32 = g;
+            if (_e1349 > 0f) {
+                local_18 = 2.24f;
+            } else {
+                local_18 = 20f;
+            }
+            let _e1355: f32 = local_18;
+            let _e1357: f32 = G((_e1348 * _e1355));
+            y = _e1357;
+            let _e1360: f32 = len;
+            let _e1363: f32 = u_1;
+            split = ((0.028f * _e1360) * sin((3.14159f * _e1363)));
+            let _e1368: bool = eye;
+            let _e1369: bool = lip;
+            if (_e1368 || _e1369) {
+                {
+                    let _e1371: bool = eye;
+                    if _e1371 {
+                        local_19 = 1f;
+                    } else {
+                        local_19 = 2f;
+                    }
+                    let _e1375: f32 = local_19;
+                    cycle = _e1375;
+                    let _e1377: bool = eye;
+                    if _e1377 {
+                        local_20 = 1.14f;
+                    } else {
+                        local_20 = 1.03f;
+                    }
+                    let _e1381: f32 = local_20;
+                    rate = _e1381;
+                    let _e1383: f32 = orbitClock;
+                    elapsed = (_e1383 / 2.5f);
+                    let _e1387: f32 = f;
+                    let _e1388: f32 = cycle;
+                    prior = (_e1387 + _e1388);
+                    let _e1391: f32 = f;
+                    let _e1392: f32 = f;
+                    if (_e1392 > 0f) {
+                        let _e1395: f32 = rate;
+                        local_21 = _e1395;
+                    } else {
+                        local_21 = 20f;
+                    }
+                    let _e1398: f32 = local_21;
+                    let _e1400: f32 = G((_e1391 * _e1398));
+                    let _e1404: f32 = elapsed;
+                    let _e1405: f32 = f;
+                    x_2 = (_e1400 * smoothstep(-0.09f, 0.04f, (_e1404 - _e1405)));
+                    let _e1409: f32 = x_2;
+                    let _e1410: f32 = prior;
+                    let _e1411: f32 = rate;
+                    let _e1413: f32 = G((_e1410 * _e1411));
+                    let _e1417: f32 = elapsed;
+                    let _e1418: f32 = prior;
+                    x_2 = (_e1409 + (_e1413 * smoothstep(-0.09f, 0.04f, (_e1417 - _e1418))));
+                }
+            }
+            let _e1423: bool = eye;
+            if _e1423 {
+                split = 0f;
+            }
+            let _e1426: f32 = curve;
+            let _e1429: f32 = G((_e1426 * 731f));
+            let _e1432: f32 = curve;
+            let _e1435: f32 = G((_e1432 * 213f));
+            let _e1440: f32 = pulse17_;
+            line = (((1.07f * _e1429) + (0.31f * _e1435)) * (0.82f + (0.58f * _e1440)));
+            let _e1445: vec3<f32> = sum;
+            let _e1446: f32 = ramp;
+            let _e1447: vec3<f32> = first;
+            let _e1448: f32 = line;
+            let _e1449: f32 = x_2;
+            let _e1452: f32 = curve;
+            let _e1453: f32 = split;
+            let _e1457: f32 = G(((_e1452 + _e1453) * 1100f));
+            let _e1459: f32 = x_2;
+            let _e1463: vec3<f32> = second;
+            let _e1464: f32 = line;
+            let _e1465: f32 = y;
+            let _e1468: f32 = curve;
+            let _e1469: f32 = split;
+            let _e1473: f32 = G(((_e1468 - _e1469) * 960f));
+            let _e1475: f32 = y;
+            sum = (_e1445 + (_e1446 * ((_e1447 * ((_e1448 * _e1449) + ((0.38f * _e1457) * _e1459))) + (_e1463 * ((_e1464 * _e1465) + ((0.48f * _e1473) * _e1475))))));
+            let _e1482: vec3<f32> = sum;
+            let _e1493: bool = eye;
+            let _e1494: bool = lip;
+            if (_e1493 || _e1494) {
+                let _e1496: f32 = ramp;
+                local_22 = _e1496;
+            } else {
+                local_22 = 1f;
+            }
+            let _e1499: f32 = local_22;
+            let _e1501: f32 = curve;
+            let _e1504: f32 = G((_e1501 * 377f));
+            let _e1506: f32 = f;
+            let _e1507: f32 = len;
+            let _e1511: f32 = G(((_e1506 * _e1507) * 193f));
+            let _e1512: f32 = g;
+            let _e1513: f32 = len;
+            let _e1517: f32 = G(((_e1512 * _e1513) * 193f));
+            sum = (_e1482 + (((vec3<f32>(1.24f, 1.1408f, 1.054f) * _e1499) * _e1504) * (_e1511 + _e1517)));
         }
         continuing {
             let _e26: i32 = i_3;
             i_3 = (_e26 + 1i);
         }
     }
-    let _e874: vec3<f32> = sum;
-    return _e874;
+    let _e1521: vec3<f32> = sum;
+    return _e1521;
 }
 
 fn main_1() {
@@ -571,7 +803,7 @@ fn main_1() {
     var valley: vec3<f32>;
     var town: vec2<f32>;
     var lamps: f32;
-    var local_16: vec3<f32>;
+    var local_23: vec3<f32>;
     var i_4: i32 = 0i;
     var k_1: f32;
     var coord: vec2<f32>;
@@ -594,7 +826,7 @@ fn main_1() {
     let _e40: vec4<f32> = global.data8_[0];
     zoom_2 = exp(((-4.65f * smoothstep(1.13f, 2.82f, _e31.x)) - (0.042f * smoothstep(2.55f, 8.67f, _e40.x))));
     let _e48: vec2<f32> = q_3;
-    let _e56: vec4<f32> = textureSample(pic5_, linearS, (vec2f(0.,1.)+vec2f(1.,-1.)*(vec2(0.5f) + (_e48 * vec2<f32>(0.5f, -0.66f)))));
+    let _e56: vec4<f32> = textureSample(pic5_, linearS, (vec2(0.5f) + (_e48 * vec2<f32>(0.5f, -0.66f))));
     let _e60: vec2<f32> = q_3;
     let _e63: vec3<f32> = stars(_e60, 82f, 1f);
     let _e67: vec2<f32> = q_3;
@@ -715,14 +947,14 @@ fn main_1() {
                     let _e724: vec2<f32> = localUV;
                     parcel = (_e724 * vec2<f32>(52680f, 43900f));
                     let _e730: vec2<f32> = loc;
-                    let _e734: vec4<f32> = textureSampleLevel(pic3_, linearS, (vec2f(0.,1.)+vec2f(1.,-1.)*(_e730 * 31f)), 1f);
+                    let _e734: vec4<f32> = textureSampleLevel(pic3_, linearS, (_e730 * 31f), 1f);
                     bend = _e734.xy;
                     let _e739: vec2<u32> = textureDimensions(pic2_, 0i);
                     px = (vec2(1f) / vec2<f32>(vec2<i32>(_e739)));
                     let _e745: vec2<f32> = loc;
-                    let _e749: vec4<f32> = textureSampleLevel(pic3_, linearS, (vec2f(0.,1.)+vec2f(1.,-1.)*(_e745 * 4.63f)), 2f);
+                    let _e749: vec4<f32> = textureSampleLevel(pic3_, linearS, (_e745 * 4.63f), 2f);
                     let _e751: vec2<f32> = loc;
-                    let _e758: vec4<f32> = textureSampleLevel(pic3_, linearS, (vec2f(0.,1.)+vec2f(1.,-1.)*((_e751 * 5.41f) + vec2(0.41f))), 2f);
+                    let _e758: vec4<f32> = textureSampleLevel(pic3_, linearS, ((_e751 * 5.41f) + vec2(0.41f)), 2f);
                     street = (vec2<f32>(_e749.x, _e758.x) - vec2(0.37f));
                     let _e768: f32 = dist;
                     dissolve = (1f - smoothstep(0.012f, 0.106f, (_e768 - 1f)));
@@ -759,7 +991,7 @@ fn main_1() {
                 }
             }
             let _e868: vec2<f32> = loc;
-            let _e869: vec4<f32> = textureSample(pic3_, linearS, (vec2f(0.,1.)+vec2f(1.,-1.)*_e868));
+            let _e869: vec4<f32> = textureSample(pic3_, linearS, _e868);
             cloud = _e869.x;
             let _e872: vec3<f32> = land;
             let _e878: f32 = shade;
@@ -840,7 +1072,7 @@ fn main_1() {
             landUV = (vec2(0.5f) + (0.001f * _e1134));
             let _e1139: vec2<f32> = landUV;
             let _e1140: vec2<f32> = drift;
-            let _e1143: vec4<f32> = textureSampleLevel(pic3_, linearS, (vec2f(0.,1.)+vec2f(1.,-1.)*(_e1139 + _e1140)), 1.3f);
+            let _e1143: vec4<f32> = textureSampleLevel(pic3_, linearS, (_e1139 + _e1140), 1.3f);
             rag = _e1143.x;
             let _e1152: vec4<f32> = global.data8_[0];
             let _e1155: f32 = rag;
@@ -854,7 +1086,7 @@ fn main_1() {
             let _e1181: vec4<f32> = textureSample(pic1_, linearS, (vec2<f32>(0.551f, 0.237f) + (_e1177 * 0.0000035f)));
             ridge = _e1181.xyz;
             let _e1187: vec2<f32> = xy;
-            let _e1191: vec4<f32> = textureSample(pic3_, linearS, (vec2f(0.,1.)+vec2f(1.,-1.)*(vec2<f32>(0.31f, 0.63f) + (_e1187 * 0.00014f))));
+            let _e1191: vec4<f32> = textureSample(pic3_, linearS, (vec2<f32>(0.31f, 0.63f) + (_e1187 * 0.00014f)));
             texture8_ = _e1191.x;
             let _e1194: vec3<f32> = ridge;
             let _e1204: f32 = texture8_;
@@ -877,7 +1109,7 @@ fn main_1() {
             let _e1267: vec3<f32> = obs;
             let _e1268: vec3<f32> = valley;
             let _e1269: f32 = outside;
-            local_16 = mix(_e1267, _e1268, vec3(_e1269));
+            local_23 = mix(_e1267, _e1268, vec3(_e1269));
             loop {
                 let _e1275: i32 = i_4;
                 if !((_e1275 < 3i)) {
@@ -900,16 +1132,16 @@ fn main_1() {
                     a_2 = (((((_e1311 * vec2<f32>(0.0015f, 0.0018f)) / vec2(((1f + (0.53f * _e1318)) + (0.0021f * _e1324.y)))) + vec2<f32>(0.29f, 0.43f)) + _e1334) + (_e1336 * vec2<f32>(0.241f, 0.042f)));
                     let _e1343: vec2<f32> = a_2;
                     let _e1346: vec2<f32> = rot;
-                    let _e1352: vec4<f32> = textureSampleLevel(pic5_, linearS, (vec2f(0.,1.)+vec2f(1.,-1.)*(vec2(0.28f) + (_e1346 * 0.0006f))), 2.1f);
+                    let _e1352: vec4<f32> = textureSampleLevel(pic5_, linearS, (vec2(0.28f) + (_e1346 * 0.0006f)), 2.1f);
                     a_2 = (_e1343 + (0.006f * _e1352.xy));
                     let _e1356: vec2<f32> = a_2;
-                    let _e1358: vec4<f32> = textureSampleLevel(pic3_, linearS, (vec2f(0.,1.)+vec2f(1.,-1.)*_e1356), 1.8f);
+                    let _e1358: vec4<f32> = textureSampleLevel(pic3_, linearS, _e1356, 1.8f);
                     cloud_1 = _e1358.x;
                     let _e1361: vec2<f32> = a_2;
-                    let _e1367: vec4<f32> = textureSampleLevel(pic3_, linearS, (vec2f(0.,1.)+vec2f(1.,-1.)*(_e1361 + vec2<f32>(0.007f, 0.006f))), 2.7f);
+                    let _e1367: vec4<f32> = textureSampleLevel(pic3_, linearS, (_e1361 + vec2<f32>(0.007f, 0.006f)), 2.7f);
                     shade_1 = _e1367.x;
                     let _e1370: vec2<f32> = a_2;
-                    let _e1377: vec4<f32> = textureSampleLevel(pic5_, linearS, (vec2f(0.,1.)+vec2f(1.,-1.)*((_e1370 * 0.47f) + vec2(0.19f))), 1.9f);
+                    let _e1377: vec4<f32> = textureSampleLevel(pic5_, linearS, ((_e1370 * 0.47f) + vec2(0.19f)), 1.9f);
                     veil = _e1377.z;
                     let _e1382: f32 = cloud_1;
                     let _e1384: f32 = veil;
@@ -924,11 +1156,11 @@ fn main_1() {
                     let _e1433: f32 = cloud_1;
                     let _e1434: f32 = shade_1;
                     scatter = (vec3<f32>(0.117f, 0.178f, 0.308f) * (((0.29f + (0.89f * _e1425)) + (0.43f * _e1429)) + (0.29f * (_e1433 - _e1434))));
-                    let _e1440: vec3<f32> = local_16;
+                    let _e1440: vec3<f32> = local_23;
                     let _e1441: vec3<f32> = scatter;
                     let _e1442: f32 = pass_;
                     let _e1445: f32 = density_3;
-                    local_16 = mix(_e1440, _e1441, vec3((_e1442 * (0.15f + (0.82f * _e1445)))));
+                    local_23 = mix(_e1440, _e1441, vec3((_e1442 * (0.15f + (0.82f * _e1445)))));
                 }
                 continuing {
                     let _e1279: i32 = i_4;
@@ -937,15 +1169,15 @@ fn main_1() {
             }
             let _e1451: vec2<f32> = xy;
             radius_1 = length(_e1451);
-            let _e1454: vec3<f32> = local_16;
+            let _e1454: vec3<f32> = local_23;
             let _e1459: f32 = radius_1;
             let _e1462: f32 = G((_e1459 / 9f));
             let _e1470: vec4<f32> = global.data8_[0];
-            local_16 = (_e1454 + ((vec3<f32>(0.51f, 0.76f, 1f) * _e1462) * smoothstep(-1.24f, -0.94f, _e1470.x)));
+            local_23 = (_e1454 + ((vec3<f32>(0.51f, 0.76f, 1f) * _e1462) * smoothstep(-1.24f, -0.94f, _e1470.x)));
             let _e1481: vec4<f32> = global.data8_[0];
             let _e1484: f32 = rag;
             coverage = smoothstep(-1.28f, -0.52f, (_e1481.x + (0.066f * _e1484)));
-            let _e1489: vec3<f32> = local_16;
+            let _e1489: vec3<f32> = local_23;
             let _e1490: vec3<f32> = c;
             let _e1491: f32 = coverage;
             c = mix(_e1489, _e1490, vec3(_e1491));

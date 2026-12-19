@@ -1833,8 +1833,8 @@ export const clips=[
       ],
       "fly.wgsl": [
         "fly.wgsl",
-        41401,
-        "9480b5050c40"
+        50482,
+        "20c0bdb132d8"
       ],
       "fog.bin": [
         "fog.bin",
