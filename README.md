@@ -23,7 +23,7 @@ The last two digits after the dot are frames, from 00 to 23. Chapter links lead 
 | 05:46.00 | [02 Pulsar Beam](film/chapters/02-pulsar-beam/) | A rotating beacon and a recurring inscription. | [02](docs/02/) |
 | 10:36.12 | [03 Voyager](film/chapters/03-voyager/) | A passage through the Solar System. | [03](docs/03/) |
 | 14:39.13 | [04 Relic Radio Waves](film/chapters/04-relic-radio-waves/) | A lake observatory listens to the early universe. | [04](docs/04/) |
-| 20:02.13 | [05 Gravitational Surge](film/chapters/05-gravitational-surge/) | A merger sends a wave across distant detectors. | [05](docs/05/) |
+| 20:02.13 | [05 Gravitational Surge](film/chapters/05-gravitational-surge/) | Gravitational waves amplify a familiar signal from The Builders. | [05](docs/05/) |
 | 24:48.13 | [06 Dark Matter](film/chapters/06-dark-matter/) | Two stars trace the mass we cannot see. | [06](docs/06/) |
 | 31:35.10 | [07 Synthesis](film/chapters/07-synthesis/) | The journey from stellar fusion to a living cell. | [07](docs/07/) |
 | 36:01.11 | [08 Unidentified Signals](film/chapters/08-unidentified-signals/) | Many minds share one body and send a signal home. | [08](docs/08/) |

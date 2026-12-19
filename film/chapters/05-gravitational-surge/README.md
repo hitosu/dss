@@ -4,7 +4,7 @@
 
 Two black holes orbit one another. As the distance closes, the bright gas around each one stretches toward the other. The percussion gives the pair separate voices. At merger, the picture contracts to a single beat.
 
-The film follows the disturbance to instruments separated by enormous distances. A wave passes across the arms of a detector. The laser paths let us see a change of length that would otherwise be imperceptible. The flashes and distortions exaggerate the scale of that measurement.
+The film follows the disturbance to instruments separated by enormous distances. A wave passes across the arms of a detector. The laser paths let us see a change of length that would otherwise be imperceptible. The flashes and distortions exaggerate the scale of that measurement. In the story, gravitational waves also amplify the signal from The Builders. The familiar pulse grows louder while the detectors remain receivers.
 
 ## Where to edit
 
