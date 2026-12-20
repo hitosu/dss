@@ -649,7 +649,7 @@ startButton.onclick=async()=>{
   gate.hidden=true;$('menu').disabled=false;document.body.classList.remove('loading');run()
  }catch(e){if(id===version)showError(e)}
 }
-$('menu').onclick=()=>{
+$('menu').onclick=$('titleMenu').onclick=()=>{
  stop();afterLoad=false;wake();gate.hidden=false;selectPreview(index);document.body.classList.add('loading');$('menu').disabled=true
  startButton.textContent=pos?'Resume':'Play';startButton.disabled=false
 }

@@ -21,7 +21,9 @@ header{top:4vh;justify-content:space-between}
 .sys i{width:6px;height:6px;background:#91ecce;border-radius:50%;box-shadow:0 0 12px #42ffce99}
 #gpu{color:#c6c6d1;letter-spacing:.8px}
 main{bottom:5.5vh}
-.meta{color:var(--warm);letter-spacing:3px}
+.meta{color:var(--warm);letter-spacing:3px;display:block;position:relative}
+.meta::after{content:"";position:absolute;inset:-10px 0}
+.meta:hover,.meta:focus-visible{color:#fff1cd}
 em{margin:0 6px;color:#fff7;font-style:normal}
 h1{font-size:clamp(28px,4.3vw,86px);font-weight:400;letter-spacing:-.045em;margin:10px 0 22px}
 button,select{background:none;cursor:pointer;border:0;color:inherit;font:inherit;padding:0}
