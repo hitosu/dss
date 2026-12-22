@@ -57,7 +57,7 @@ python Restore/covers.py --tracks
 
 This builds each missing plate, renders a 6000 px square in Blender, and renders a clean lower strip without lettering. FFmpeg uses the strip to replace the old artist credit with the approved orbital mark. Voyager has a slightly lower mark to match the composition. Use the finished PNGs in `Covers/Orbit/PNG_6000`. The files directly under `Covers/Tracks` are intermediates with the original lettering. A full film render supplies the album cover in the same final output folder.
 
-Existing plates and intermediate renders are reused. For a clean test after editing scenes or textures, use a fresh staging directory. [mark.cjs](Covers/Orbit/mark.cjs) is the optional source for regenerating the logo with Iosevka Heavy, Chrome and playwright-core. The film uses the supplied PNG.
+Existing plates and intermediate renders are reused. For a clean test after editing scenes or textures, use a fresh staging directory. [mark.cjs](Covers/Orbit/mark.cjs) is the optional source for regenerating the logo with Iosevka ExtraLight, Chrome and playwright-core. The film uses the supplied PNG. Pass `--flat` to write `flat.png` in the working directory for lossless WebP export to the player and guide.
 
 ## If a build stops
 

@@ -42,8 +42,8 @@ export const clips=[
       ],
       "cover.jpg": [
         "cover.jpg",
-        864717,
-        "db769cbd25ec"
+        863429,
+        "8cfa657c80d2"
       ],
       "dust.gz": [
         "dust.gz.bin",
